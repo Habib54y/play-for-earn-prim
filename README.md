@@ -8,7 +8,7 @@ A clean, white, mobile-first community arcade for Primus Labs fans — built by 
 
 ## ✨ Features
 
-- **20 original playable games** — all coded from scratch in vanilla JavaScript / Canvas / DOM, no copied games, no embeds
+- **104 original playable games** — all coded from scratch in vanilla JavaScript / Canvas / DOM, no copied games, no embeds
 - **Level system in every game** — 🏅 level badge in the HUD, level-up every 100 score, canvas games speed up as you level
 - **✨ AI Game Studio** — describe a game ("space coin game, fast, purple") and a playable custom game is generated instantly from smart templates (theme, colors, speed, collectibles). Save creations to **My Games** (localStorage)
 - **Web3 login** — Connect Wallet via `window.ethereum` (`eth_requestAccounts`), shortened address, disconnect, paste-address view-only fallback for phone browsers without a wallet. Never asks for seed phrase / private key / signature
