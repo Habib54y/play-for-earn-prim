@@ -1,0 +1,64 @@
+# Play for earn $PRIM 🎮
+
+**Live:** https://habib54y.github.io/play-for-earn-prim/
+
+A clean, white, mobile-first community arcade for Primus Labs fans — built by **Developer [@Novelp99](https://x.com/Novelp99)** ([GitHub @Habib54y](https://github.com/Habib54y)). Unofficial fan-made project, not affiliated with Primus Labs.
+
+![Play for earn $PRIM](og-thumbnail.jpg)
+
+## ✨ Features
+
+- **20 original playable games** — all coded from scratch in vanilla JavaScript / Canvas / DOM, no copied games, no embeds
+- **Level system in every game** — 🏅 level badge in the HUD, level-up every 100 score, canvas games speed up as you level
+- **✨ AI Game Studio** — describe a game ("space coin game, fast, purple") and a playable custom game is generated instantly from smart templates (theme, colors, speed, collectibles). Save creations to **My Games** (localStorage)
+- **Web3 login** — Connect Wallet via `window.ethereum` (`eth_requestAccounts`), shortened address, disconnect, paste-address view-only fallback for phone browsers without a wallet. Never asks for seed phrase / private key / signature
+- **Points system (⋮ menu)** — play free without login; points only when wallet connected. Total points, level + progress bar, games played, daily streak, daily check-in (+20), best scores, local-device leaderboard. Points stored per wallet address in localStorage, daily cap per game (anti-spam)
+- **Search + category filters**, game modal with score / level / restart / close, touch + mouse + keyboard controls
+- **Clean white UI**, Primus orange `#FD4C00` accent, own SVG logo, no music, no mascot
+- OG/Twitter share cards, favicon, canonical, robots + sitemap
+
+> ⚠️ Points are community game points stored on your device. They are **not** official $PRIM tokens and no token or reward is guaranteed.
+
+## 🕹️ The 20 Games
+
+| # | Game | Type |
+|---|------|------|
+| 1 | 🐍 Snake | Arcade |
+| 2 | 🐤 Sky Flap (bird fly) | Arcade |
+| 3 | 🧱 Brick Breaker | Arcade |
+| 4 | 🧠 Memory Match | Brain |
+| 5 | ⚡ Reaction Test | Skill |
+| 6 | 🎯 Aim Trainer | Skill |
+| 7 | 🔢 2048 Lite | Puzzle |
+| 8 | 💣 Minesweeper | Puzzle |
+| 9 | ❌ Tic Tac Toe vs AI | Brain |
+| 10 | ✂️ Rock Paper Scissors | Skill |
+| 11 | 🏗️ Stack Tower | Skill |
+| 12 | 🟧 Block Dodge | Arcade |
+| 13 | 🪙 Coin Catch | Arcade |
+| 14 | ❓ Primus Quiz | Brain |
+| 15 | 🔨 Whack-a-Mole | Skill |
+| 16 | 🍉 Fruit Tap | Arcade |
+| 17 | 🏎️ Lane Racer (car race) | Arcade |
+| 18 | 🎲 Ludo vs Computer | Board |
+| 19 | 🛡️ Primus Logo Run | Arcade |
+| 20 | 📢 Siren Head Skip | Arcade |
+
+Plus unlimited **AI Game Studio** creations saved in My Games.
+
+## 📸 Screenshots
+
+The share preview above (`og-thumbnail.jpg`, 1200×630) shows the site identity. Open the live site on mobile or desktop to see the white hero, AI Game Studio panel, 20-game grid, in-game HUD with level badge, and the ⋮ points panel.
+
+## 🛠️ Tech
+
+Single `index.html` (HTML + CSS + vanilla JS, zero dependencies, zero build step), `og-thumbnail.jpg`, `robots.txt`, `sitemap.xml`. Hosted free on GitHub Pages. Works offline after first load except wallet connection.
+
+## 🔗 Links
+
+- Developer: [GitHub @Habib54y](https://github.com/Habib54y) · [X @Novelp99](https://x.com/Novelp99)
+- Primus Labs: [Website](https://primuslabs.xyz) · [X](https://x.com/primus_labs) · [Discord](https://discord.gg/pdrNxRrApX) · [Telegram](https://t.me/primus_labs)
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).
