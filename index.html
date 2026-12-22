@@ -287,6 +287,35 @@ footer{border:0}.foot{background:linear-gradient(135deg,#111827,#1f2937);color:#
 <h4>🏆 Leaderboard (this device)</h4><div id="board" class="small"></div>
 <h4>⭐ Best scores</h4><div id="bests" class="small"></div>
 
+
+<div id="socialBox" style="border:1px solid #f1f5f9;border-radius:18px;padding:16px;margin:16px 0">
+<h4 style="margin:0 0 8px">👤 Profile & Socials</h4>
+<div style="display:flex;gap:12px;align-items:center"><img id="pfpImg" alt="Profile picture" style="width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff1e8;display:none"><div class="avatar" id="pfpEmoji" style="width:64px;height:64px;font-size:36px">🦊</div>
+<div style="flex:1"><input class="namein" id="userNameIn" maxlength="24" placeholder="Username" aria-label="Username">
+<label class="btn light" style="display:inline-block;margin-top:8px;cursor:pointer">🖼️ Set PFP<input type="file" id="pfpFile" accept="image/*" hidden></label></div></div>
+<div id="socialRows" style="margin-top:12px"></div>
+<p class="small">Socials are saved on this device only — no OAuth/backend yet. Connect opens the official site; paste your handle to link it to your profile.</p></div>
+<script>
+(function(){const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let prof=J('prim_profile',{name:'Player',avatar:'🦊'}),soc=J('prim_socials',{x:'',discord:'',telegram:''});
+const $=id=>document.getElementById(id);
+function render(){prof=J('prim_profile',prof);$('userNameIn').value=prof.name||'';
+ if(prof.pfp){$('pfpImg').src=prof.pfp;$('pfpImg').style.display='block';$('pfpEmoji').style.display='none';
+  const pa=document.getElementById('profAvatar');if(pa){pa.innerHTML='<img src="'+prof.pfp+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">'}
+ }else{$('pfpImg').style.display='none';$('pfpEmoji').style.display='grid';$('pfpEmoji').textContent=prof.avatar||'🦊'}
+ const rows=[['x','𝕏 X','https://x.com/','@username'],['discord','💬 Discord','https://discord.com/app','username'],['telegram','✈️ Telegram','https://t.me/','@username']];
+ $('socialRows').innerHTML=rows.map(r=>'<div style="display:flex;gap:8px;margin:8px 0"><input class="namein" data-soc="'+r[0]+'" placeholder="'+r[1]+' '+r[3]+'" value="'+(soc[r[0]]||'').replace(/"/g,'&quot;')+'" aria-label="'+r[1]+' handle"><a class="btn '+(soc[r[0]]?'orange':'light')+'" target="_blank" rel="noopener" href="'+r[2]+(soc[r[0]]?encodeURIComponent(soc[r[0]].replace(/^@/,'')):'')+'">'+(soc[r[0]]?'✓ Connected':'Connect')+'</a></div>').join('');
+ document.querySelectorAll('[data-soc]').forEach(i=>i.oninput=()=>{soc[i.dataset.soc]=i.value.trim();S('prim_socials',soc)}); 
+ document.querySelectorAll('[data-soc]').forEach(i=>i.onchange=render)}
+$('userNameIn').oninput=e=>{prof.name=e.target.value.slice(0,24)||'Player';S('prim_profile',prof);
+ const n=document.getElementById('profName'),ni=document.getElementById('nameIn');if(n)n.textContent=prof.name;if(ni)ni.value=prof.name};
+$('pfpFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
+ img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d');
+  const m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);
+  prof.pfp=c.toDataURL('image/jpeg',.82);S('prim_profile',prof);URL.revokeObjectURL(url);render()};
+ img.src=url};
+render();setInterval(()=>{const p2=J('prim_profile',{});if(p2.avatar!==prof.avatar&&!p2.pfp){prof=p2;render()}},1500)})();
+</script>
 <div id="stakeBox" style="border:1px solid #ffd9c7;background:linear-gradient(160deg,#fff,#fff7ed);border-radius:18px;padding:16px;margin:16px 0">
 <h4 style="margin:0 0 6px">🪙 Stake $PRIM</h4>
 <p class="small">Stake $PRIM to boost your game points when staking opens after the $PRIM launch. No official launch date yet.</p>
