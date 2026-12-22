@@ -64,3 +64,13 @@ Single `index.html` (HTML + CSS + vanilla JS, zero dependencies, zero build step
 ## 📄 License
 
 MIT — see [LICENSE](LICENSE).
+
+
+## PrimPlay Pro
+
+- Player profile: avatar picker, name, global level + XP bar
+- Daily quests with claimable community points
+- Weekly tournament (local device, honest ranking)
+- Achievements/badges, favorites, recently played
+- Improved local leaderboard with your rank
+- PWA: installable, offline cache via service worker
